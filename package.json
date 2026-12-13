@@ -1,0 +1,35 @@
+{
+  "name": "abdali-shop",
+  "version": "1.0.0",
+  "description": "Abdali Shop - Offline Order Management",
+  "main": "main.js",
+  "author": "Abdali Shop",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.abdalishop.desktop",
+    "productName": "Abdali Shop",
+    "directories": { "output": "release" },
+    "files": ["index.html", "main.js", "assets/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Abdali Shop",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    }
+  }
+}

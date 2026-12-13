@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183b56">
+<title>ابدالي شاپ - د فرمایشونو مدیریت</title>
+<style>
+:root{--navy:#183b56;--blue:#276678;--bg:#f3f6f9;--line:#d8e1e8;--green:#16845b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:#1f2937}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:20px 4%;box-shadow:0 2px 8px #0002}
+h1{margin:0 0 6px;font-size:23px}header p{margin:0;color:#e3eef4;font-size:13px}
+main{max-width:1500px;margin:20px auto;padding:0 13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:16px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 2px 8px #172b4d0a}
+.card small{color:#64748b}.card strong{display:block;font-size:21px;margin-top:7px;color:var(--navy)}
+.panel{margin-bottom:15px}.panel h2{font-size:17px;margin:0 0 13px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+label{display:block;font-size:12px;color:#475569;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:#1f2937}
+textarea{min-height:75px;resize:vertical}
+.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button,.filebtn{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+button.secondary,.filebtn.secondary{background:#e7eef3;color:#183b56}button.danger{background:var(--red)}button.success{background:var(--green)}
+.toolbar{margin:0 0 12px}.toolbar input{max-width:340px;flex:1}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:1600px;background:#fff}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:12px}
+th{background:#eaf1f6;color:#183b56;position:sticky;top:0;z-index:1}
+tr:hover td{background:#f8fbfd}.muted{color:#64748b;font-size:11px;line-height:1.7}
+.actions-cell button{padding:6px 8px;margin:2px;font-size:11px}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2f7;color:#334155;font-size:11px}
+.tag.done{background:#dcfce7;color:#166534}.tag.wait{background:#fef3c7;color:#92400e}.tag.cancel{background:#fee2e2;color:#991b1b}
+.finance-panel{background:#f5faf8;border:1px solid #b9ddce;border-radius:11px;padding:13px;margin-bottom:14px}
+.finance-panel h3,.order-panel h3{font-size:15px;margin:0 0 11px;color:var(--navy)}
+.order-panel{padding-top:3px}
+.finance-panel .moneybox{background:#fff;border-color:#cfe5db}
+.search-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.search-tools input{max-width:360px;flex:1}
+.search-tools select{max-width:180px}
+.inline-money{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:10px}
+.moneybox{background:#f7fafc;border:1px solid var(--line);border-radius:9px;padding:10px}
+.moneybox span{font-size:11px;color:#64748b;display:block}.moneybox b{font-size:16px;color:var(--navy)}
+.filebtn input{display:none}footer{text-align:center;color:#64748b;padding:18px;font-size:11px}
+@media(max-width:600px){h1{font-size:19px}.card strong{font-size:18px}main{padding:0 8px}.panel{padding:11px}}
+
+/* Professional desktop workspace */
+:root{--navy:#241638;--blue:#68418a;--bg:#f4f1f7;--line:#e4dbea;--green:#16845b;--red:#b42318}
+html,body{min-height:100%;width:100%}body{background:var(--bg);font-family:Tahoma,Arial,sans-serif}
+header{padding:22px clamp(20px,3vw,48px);background:linear-gradient(115deg,#241638,#68418a 68%,#9a6b9f)}
+header h1{font-size:clamp(24px,2vw,34px);letter-spacing:.2px}header p{font-size:14px}
+main{width:100%;max-width:none;margin:0;padding:22px clamp(16px,2.5vw,42px) 28px}
+.cards{grid-template-columns:repeat(7,minmax(130px,1fr));gap:14px;margin-bottom:20px}
+.card,.panel{border-radius:15px;padding:18px;box-shadow:0 5px 18px rgba(41,24,57,.055)}
+.card{min-height:102px;border-top:3px solid #8c65a5}.card small{font-size:13px}.card strong{font-size:clamp(19px,1.5vw,27px);margin-top:12px}
+.panel{margin-bottom:20px}.panel h2{font-size:19px;margin-bottom:17px}
+#recordForm{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,2fr);gap:18px;align-items:start}
+.finance-panel{margin:0;background:#f8f4fb;border-color:#e1d4eb;padding:18px}
+.finance-panel .grid{grid-template-columns:1fr;gap:13px}.finance-panel .inline-money{grid-template-columns:1fr;gap:12px}
+.order-panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.order-panel .grid{grid-template-columns:repeat(4,minmax(145px,1fr));gap:14px}
+input,select,textarea{padding:11px 12px;border-radius:9px;font-size:14px}
+label{font-size:13px;font-weight:600;margin-bottom:7px}
+#recordForm>.actions,#recordForm>p{grid-column:1/-1}
+#recordForm>.actions{margin-top:0}
+button,.filebtn{padding:11px 16px;border-radius:9px;font-size:13px}
+.search-tools{gap:10px}.search-tools input{max-width:420px}.search-tools select{max-width:210px}
+.tablewrap{max-height:54vh;overflow:auto;border-radius:12px}
+table{min-width:1700px}th,td{padding:11px 10px;font-size:13px}th{background:#eee7f3}
+footer{padding:20px}
+@media(min-width:1700px){.order-panel .grid{grid-template-columns:repeat(5,minmax(150px,1fr))}.tablewrap{max-height:58vh}}
+@media(max-width:1150px){.cards{grid-template-columns:repeat(4,minmax(130px,1fr))}#recordForm{grid-template-columns:1fr}.finance-panel .grid{grid-template-columns:repeat(3,minmax(140px,1fr))}.finance-panel .inline-money{grid-template-columns:repeat(2,minmax(140px,1fr))}.order-panel .grid{grid-template-columns:repeat(3,minmax(140px,1fr))}}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(120px,1fr))}.order-panel .grid,.finance-panel .grid{grid-template-columns:repeat(2,minmax(120px,1fr))}main{padding:12px 9px}header{padding:16px}}
+
+</style></head>
+<body>
+<header><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h1 id="appHeading">ابدالي شاپ – د فرمایشونو مدیریت</h1><p id="appSubtitle">د مشتریانو، ټوکر، فرمایشونو، ورکړل شویو پیسو، پاتې پیسو او ګټې ثبت</p></div><button type="button" id="settingsToggle" class="secondary" style="background:#fff;color:#183b56">⚙ Settings</button></div></header>
+<section id="settingsPanel" class="panel" style="display:none;max-width:1500px;margin:14px auto 0;padding:14px">
+ <h2>⚙ د اپلیکیشن تنظیمات</h2>
+ <div class="grid">
+  <div><label>د دوکان / اپلیکیشن نوم</label><input id="settingShopName" maxlength="45" placeholder="Abdali Shop"></div>
+  <div><label>د سرلیک اضافي متن</label><input id="settingSubtitle" maxlength="100" placeholder="د فرمایشونو مدیریت"></div>
+  <div><label>د اپلیکیشن رنګ</label><select id="settingTheme"><option value="blue">آبي او شین</option><option value="purple">ارغواني او طلايي</option><option value="green">شنه</option><option value="dark">تیاره</option></select></div>
+ </div>
+ <div class="actions"><button type="button" id="saveSettings">تنظیمات خوندي کول</button><button type="button" class="secondary" id="resetSettings">اصلي بڼه بېرته راوستل</button></div>
+ <p class="muted">دا بدلونونه په همدې کمپیوټر کې ساتل کېږي. د موبایل د اصلي سکرین د اپلیکیشن نوم او Icon بدلول د APK بیا جوړولو ته اړتیا لري.</p>
+</section>
+<main>
+<section class="cards">
+ <div class="card"><small>ټول فرمایشونه</small><strong id="count">۰</strong></div>
+ <div class="card"><small>ټول قیمت</small><strong id="sales">۰</strong></div>
+ <div class="card"><small>ټول مصارف</small><strong id="expenses">۰</strong></div>
+ <div class="card"><small>ټوله ګټه</small><strong id="profit">۰</strong></div>
+ <div class="card"><small>مخکې ورکړل شوې پیسې</small><strong id="paidTotal">۰</strong></div>
+ <div class="card"><small>پاتې پیسې</small><strong id="dueTotal">۰</strong></div>
+ <div class="card"><small>نا بشپړ فرمایشونه</small><strong id="pendingCount">۰</strong></div>
+</section>
+
+<section class="panel">
+<h2 id="formTitle">نوی فرمایش ثبت کړئ</h2>
+<form id="recordForm">
+<section class="finance-panel">
+ <h3>مالي برخه</h3>
+ <div class="grid">
+  <div><label>ټول قیمت (افغانۍ)</label><input id="price" type="number" min="0" step="any" value="0"></div>
+  <div><label>ټول مصارف (افغانۍ)</label><input id="cost" type="number" min="0" step="any" value="0"></div>
+  <div><label>مخکې ورکړل شوې پیسې (افغانۍ)</label><input id="paid" type="number" min="0" step="any" value="0"></div>
+ </div>
+ <div class="inline-money">
+  <div class="moneybox"><span>پاتې پیسې (اتومات)</span><b id="formDue">۰</b></div>
+  <div class="moneybox"><span>خالصه ګټه (اتومات)</span><b id="formProfit">۰</b></div>
+ </div>
+</section>
+<section class="order-panel">
+ <h3>د فرمایش او مشتری معلومات</h3>
+<div class="grid">
+ <div><label>بیل نمبر *</label><input id="bill" required></div>
+ <div><label>د مشتری نوم *</label><input id="customer" required></div>
+ <div><label>د اړیکې شمېره</label><input id="phone" type="tel" inputmode="tel"></div>
+ <div><label>د جنس / جامې ډول</label><input id="kind" placeholder="کمیس، واسکټ، کالي..."></div>
+ <div><label>د ټوکر رنګ</label><input id="fabricColor" placeholder="سپین، تور، شین..."></div>
+ <div><label>د ټوکر ډول</label><input id="fabricType" placeholder="کاټن، ورېښم، وړۍ..."></div>
+ <div><label>د ټوکر مقدار</label><input id="fabricQty" type="number" min="0" step="any"></div>
+ <div><label>اندازه / سایز</label><input id="size" placeholder="د جامې اندازه"></div>
+ <div><label>تعداد</label><input id="quantity" type="number" min="1" step="1" value="1"></div>
+ <div><label>د فرمایش د راتګ نېټه</label><input id="received" type="date"></div>
+ <div><label>د سپارلو ټاکلې نېټه</label><input id="wanted" type="date"></div>
+ <div><label>د فرمایش حالت</label><select id="status"><option>نوی</option><option>تر کار لاندې</option><option>بشپړ</option><option>سپارل شوی</option><option>لغوه</option></select></div>
+ <div><label>جوړ شوی؟</label><select id="made"><option value="">وټاکئ</option><option>هو</option><option>نه</option></select></div>
+ <div><label>ناجوړ؟</label><select id="notmade"><option value="">وټاکئ</option><option>هو</option><option>نه</option></select></div>
+ <div><label>مشتري ته سپارل شوی؟</label><select id="delivered"><option value="">وټاکئ</option><option>هو</option><option>نه</option></select></div>
+</div>
+<div style="margin-top:10px"><label>اضافي یادښتونه</label><textarea id="notes" placeholder="د مشتری ځانګړې غوښتنه، د خامک نقش او نور تفصیل..."></textarea></div>
+</section>
+<div class="actions"><button type="submit" id="saveBtn">ثبتول</button><button type="button" class="secondary" id="clearBtn">پاکول / نوی فرمایش</button><button type="button" class="secondary" id="cancelEditBtn" hidden>سمون لغوه کول</button></div>
+<p class="muted">* اړین معلومات دي. مالي برخه پورته جلا ده؛ د فرمایش او مشتری نور معلومات لاندې دي. پاتې پیسې = ټول قیمت − مخکې ورکړل شوې پیسې.</p>
+</form></section>
+
+<section class="panel">
+<h2>د ثبت شویو فرمایشونو لست</h2>
+<div class="search-tools">
+ <input id="search" placeholder="د فرمایشونو لټون...">
+ <select id="searchField" aria-label="د لټون برخه">
+  <option value="all">په ټولو معلوماتو کې لټون</option>
+  <option value="bill">یوازې بیل نمبر</option>
+  <option value="customer">یوازې د مشتری نوم</option>
+  <option value="phone">یوازې د اړیکې شمېره</option>
+  <option value="fabricColor">یوازې د ټوکر رنګ</option>
+  <option value="kind">یوازې د جنس ډول</option>
+  <option value="fabricType">یوازې د ټوکر ډول</option>
+ </select>
+ <button type="button" class="secondary" id="clearSearchBtn">لټون پاکول</button>
+ <select id="filterStatus" style="max-width:170px"><option value="">ټول حالتونه</option><option>نوی</option><option>تر کار لاندې</option><option>بشپړ</option><option>سپارل شوی</option><option>لغوه</option></select>
+ <button type="button" class="secondary" id="csvBtn">Excel / CSV ښکته کول</button>
+ <button type="button" class="secondary" id="backupBtn">بیک‌اپ JSON</button>
+ <label class="filebtn secondary">بیک‌اپ بېرته داخلول<input id="importFile" type="file" accept=".json,application/json"></label>
+</div>
+<div class="tablewrap"><table><thead><tr>
+<th>بیل نمبر</th><th>مشتری</th><th>شمېره</th><th>د جنس ډول</th><th>ټوکر رنګ</th><th>ټوکر ډول</th><th>مقدار</th><th>اندازه</th><th>تعداد</th><th>د راتګ نېټه</th><th>د سپارلو نېټه</th><th>قیمت</th><th>مصارف</th><th>ګټه</th><th>مخکې ورکړې</th><th>پاتې پیسې</th><th>حالت</th><th>جوړ</th><th>سپارل</th><th>یادښت</th><th>کړنې</th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">معلومات په همدې کمپیوټر او اپلیکیشن کې ساتل کېږي. د موبایل د حافظې پاکولو یا اپلیکیشن حذفولو مخکې حتماً بیک‌اپ واخلئ. د معلوماتو د خوندي ساتلو لپاره وخت په وخت JSON بیک‌اپ واخلئ.</p>
+</section>
+</main><footer>Abdali Shop – Offline Order Management</footer>
+<script>
+(()=> {
+'use strict';
+const KEY='abdali_shop_offline_v2';
+const SETTINGS_KEY='abdali_shop_settings_v1';
+const $=id=>document.getElementById(id);
+const defaultSettings={name:'ابدالي شاپ',subtitle:'د فرمایشونو مدیریت',theme:'blue'};
+function applySettings(){let cfg;try{cfg={...defaultSettings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch(e){cfg={...defaultSettings}}$('settingShopName').value=cfg.name;$('settingSubtitle').value=cfg.subtitle;$('settingTheme').value=cfg.theme;const themes={blue:['#183b56','#276678','#f3f6f9'],purple:['#39234f','#8052a0','#f7f2fa'],green:['#14532d','#16845b','#f1f8f3'],dark:['#172033','#334155','#e9edf3']};const t=themes[cfg.theme]||themes.blue;document.documentElement.style.setProperty('--navy',t[0]);document.documentElement.style.setProperty('--blue',t[1]);document.documentElement.style.setProperty('--bg',t[2]);$('appHeading').textContent=cfg.name+' – '+cfg.subtitle;document.title=cfg.name+' - '+cfg.subtitle;$('appSubtitle').textContent='د مشتریانو، ټوکر، فرمایشونو، ورکړل شویو پیسو، پاتې پیسو او ګټې ثبت'}
+const fields=['bill','customer','phone','kind','fabricColor','fabricType','fabricQty','size','quantity','received','wanted','status','made','notmade','delivered','price','cost','paid','notes'];
+let data=[],editing=null;
+const num=v=>Math.max(0,Number(v)||0);
+const money=v=>num(v).toLocaleString('en-US',{maximumFractionDigits:2});
+const due=d=>Math.max(0,num(d.price)-num(d.paid));
+const profit=d=>num(d.price)-num(d.cost);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');data=Array.isArray(x)?x:[]}catch(e){data=[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));render();return true}catch(e){alert('د کمپیوټر حافظه ډکه ده؛ لومړی بیک‌اپ واخلئ.');return false}}
+function formData(){const d={};fields.forEach(k=>d[k]=$(k).value.trim());['fabricQty','quantity','price','cost','paid'].forEach(k=>d[k]=num(d[k]));d.quantity=Math.max(1,d.quantity||1);return d}
+function clearForm(){ $('recordForm').reset();$('quantity').value=1;$('price').value=0;$('cost').value=0;$('paid').value=0;editing=null;$('formTitle').textContent='نوی فرمایش ثبت کړئ';$('saveBtn').textContent='ثبتول';$('cancelEditBtn').hidden=true;calcForm()}
+function calcForm(){const p=num($('price').value),c=num($('cost').value),a=num($('paid').value);$('formDue').textContent=money(Math.max(0,p-a))+' افغانۍ';$('formProfit').textContent=money(p-c)+' افغانۍ'}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),st=$('filterStatus').value,scope=$('searchField').value;
+ const found=data.map((d,i)=>({...d,_i:i})).filter(d=>{
+  const searchable=scope==='all'?fields: [scope];
+  return (!st||d.status===st)&&searchable.some(k=>String(d[k]??'').toLowerCase().includes(q));
+ });
+ $('rows').innerHTML=found.map(d=>{let cls=d.status==='سپارل شوی'||d.status==='بشپړ'?'done':d.status==='لغوه'?'cancel':'wait';return `<tr>
+ <td>${esc(d.bill)}</td><td>${esc(d.customer)}</td><td>${esc(d.phone)}</td><td>${esc(d.kind)}</td><td>${esc(d.fabricColor)}</td><td>${esc(d.fabricType)}</td><td>${money(d.fabricQty)}</td><td>${esc(d.size)}</td><td>${money(d.quantity)}</td><td>${esc(d.received)}</td><td>${esc(d.wanted)}</td><td>${money(d.price)}</td><td>${money(d.cost)}</td><td>${money(profit(d))}</td><td>${money(d.paid)}</td><td>${money(due(d))}</td><td><span class="tag ${cls}">${esc(d.status)}</span></td><td>${esc(d.made)}</td><td>${esc(d.delivered)}</td><td title="${esc(d.notes)}">${esc(d.notes)}</td>
+ <td class="actions-cell"><button type="button" onclick="window.shopEdit(${d._i})">سمون</button><button type="button" class="danger" onclick="window.shopDelete(${d._i})">ړنګول</button></td></tr>`}).join('');
+ $('count').textContent=data.length.toLocaleString('en-US');
+ $('sales').textContent=money(data.reduce((s,d)=>s+num(d.price),0));
+ $('expenses').textContent=money(data.reduce((s,d)=>s+num(d.cost),0));
+ $('profit').textContent=money(data.reduce((s,d)=>s+profit(d),0));
+ $('paidTotal').textContent=money(data.reduce((s,d)=>s+num(d.paid),0));
+ $('dueTotal').textContent=money(data.reduce((s,d)=>s+due(d),0));
+ $('pendingCount').textContent=data.filter(d=>!['سپارل شوی','بشپړ','لغوه'].includes(d.status)).length.toLocaleString('en-US');
+}
+$('recordForm').addEventListener('submit',e=>{
+ e.preventDefault();const x=formData();
+ if(data.some((d,i)=>String(d.bill)===String(x.bill)&&i!==editing)){alert('دا بیل نمبر مخکې ثبت شوی دی.');return}
+ if(x.paid>x.price&&!confirm('مخکې ورکړل شوې پیسې له ټول قیمت څخه زیاتې دي. بیا هم ثبت شي؟'))return;
+ if(editing===null)data.push(x);else data[editing]=x;
+ if(persist())clearForm();
+});
+$('clearBtn').onclick=clearForm;$('cancelEditBtn').onclick=clearForm;
+['price','cost','paid'].forEach(k=>$(k).addEventListener('input',calcForm));
+$('search').addEventListener('input',render);$('filterStatus').addEventListener('change',render);$('searchField').addEventListener('change',render);
+$('clearSearchBtn').onclick=()=>{$('search').value='';$('searchField').value='all';$('filterStatus').value='';render()};
+window.shopEdit=i=>{const d=data[i];if(!d)return;fields.forEach(k=>$(k).value=d[k]??'');editing=i;$('formTitle').textContent='د فرمایش معلومات سم کړئ';$('saveBtn').textContent='بدلون ثبتول';$('cancelEditBtn').hidden=false;calcForm();window.scrollTo({top:0,behavior:'smooth'})};
+window.shopDelete=i=>{if(confirm('دا فرمایش د تل لپاره ړنګ کړئ؟')){data.splice(i,1);persist()}};
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('backupBtn').onclick=()=>download('abdali_shop_backup.json',JSON.stringify(data,null,2),'application/json');
+$('csvBtn').onclick=()=>{
+ const heads=['بیل نمبر','مشتری نوم','اړیکه','د جنس ډول','ټوکر رنګ','ټوکر ډول','ټوکر مقدار','اندازه','تعداد','د راتګ نېټه','د سپارلو نېټه','ټول قیمت','مصارف','ګټه','مخکې ورکړل شوې پیسې','پاتې پیسې','حالت','جوړ','ناجوړ','سپارل شوی','یادښت'];
+ const keys=['bill','customer','phone','kind','fabricColor','fabricType','fabricQty','size','quantity','received','wanted','price','cost','_profit','paid','_due','status','made','notmade','delivered','notes'];
+ const lines=data.map(d=>keys.map(k=>k==='_profit'?profit(d):k==='_due'?due(d):d[k]??''));
+ const csv='\uFEFF'+[heads,...lines].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ download('abdali_shop_records.csv',csv,'text/csv;charset=utf-8')
+};
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v)||!v.every(x=>x&&typeof x==='object'))throw Error();if(confirm('اوسني معلومات د بیک‌اپ معلوماتو سره بدل شي؟')){data=v;persist();clearForm()}}catch(err){alert('دا JSON بیک‌اپ سم نه دی.')}e.target.value=''});
+$('settingsToggle').onclick=()=>{const p=$('settingsPanel');p.style.display=p.style.display==='none'?'block':'none'};
+$('saveSettings').onclick=()=>{const cfg={name:$('settingShopName').value.trim()||defaultSettings.name,subtitle:$('settingSubtitle').value.trim()||defaultSettings.subtitle,theme:$('settingTheme').value};localStorage.setItem(SETTINGS_KEY,JSON.stringify(cfg));applySettings();alert('تنظیمات په بریالیتوب خوندي شول.');$('settingsPanel').style.display='none'};
+$('resetSettings').onclick=()=>{if(confirm('اصلي تنظیمات بېرته فعال شي؟')){localStorage.removeItem(SETTINGS_KEY);applySettings()}};
+applySettings();load();render();calcForm();
+})();
+</script></body></html>
